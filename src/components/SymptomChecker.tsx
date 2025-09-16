@@ -92,10 +92,15 @@ const SymptomChecker: React.FC<SymptomCheckerProps> = ({ onDiagnosis }) => {
     const hasNausea = symptoms.some(s => s.id === 'nausea');
     const hasVomiting = symptoms.some(s => s.id === 'vomiting');
     const hasStomachAche = symptoms.some(s => s.id === 'stomach_ache');
+    const hasCough = symptoms.some(s => s.id === 'cough');
+    const hasHeadache = symptoms.some(s => s.id === 'headache');
+    const hasSoreThroat = symptoms.some(s => s.id === 'sore_throat');
 
     let primaryDiagnosis = '';
     let confidence = 0;
     let recommendations = [];
+    let healthTips = [];
+    let medications = [];
 
     if (hasNausea && hasVomiting && hasStomachAche) {
       primaryDiagnosis = 'Gastroenteritis';
@@ -106,6 +111,21 @@ const SymptomChecker: React.FC<SymptomCheckerProps> = ({ onDiagnosis }) => {
         'Consider anti-nausea medication',
         'Seek medical attention if symptoms persist beyond 24 hours'
       ];
+      healthTips = [
+        'Drink small, frequent sips of water or electrolyte solutions',
+        'Try ginger tea or ginger ale for nausea relief',
+        'Eat bland foods like crackers, toast, or rice when ready',
+        'Avoid dairy, caffeine, alcohol, and fatty foods',
+        'Use a heating pad on low setting for stomach comfort',
+        'Practice deep breathing exercises to manage nausea'
+      ];
+      medications = [
+        'Ondansetron (Zofran) 4-8mg every 8 hours for nausea',
+        'Loperamide (Imodium) 2mg after each loose stool for diarrhea',
+        'Oral rehydration salts (ORS) for fluid replacement',
+        'Simethicone 40-80mg for gas and bloating relief',
+        'Probiotics to restore gut flora balance'
+      ];
     } else if (hasGastrointestinal && hasFever) {
       primaryDiagnosis = 'Gastrointestinal Infection';
       confidence = 75;
@@ -114,6 +134,21 @@ const SymptomChecker: React.FC<SymptomCheckerProps> = ({ onDiagnosis }) => {
         'Follow BRAT diet (Bananas, Rice, Applesauce, Toast)',
         'Monitor temperature',
         'Consult healthcare provider if fever exceeds 101°F'
+      ];
+      healthTips = [
+        'Rest in a cool, comfortable environment',
+        'Use cool compresses to reduce fever',
+        'Eat small, frequent meals of easy-to-digest foods',
+        'Avoid raw vegetables and fruits temporarily',
+        'Maintain good hand hygiene to prevent spread',
+        'Keep a symptom diary to track progress'
+      ];
+      medications = [
+        'Acetaminophen 500-1000mg every 6 hours for fever',
+        'Ibuprofen 400mg every 6-8 hours for inflammation',
+        'Oral rehydration therapy (ORT) solutions',
+        'Zinc supplements 10-20mg daily to boost immunity',
+        'Consider antibiotic consultation if bacterial infection suspected'
       ];
     } else if (hasRespiratory && hasFever) {
       primaryDiagnosis = 'Upper Respiratory Infection';
@@ -124,6 +159,22 @@ const SymptomChecker: React.FC<SymptomCheckerProps> = ({ onDiagnosis }) => {
         'Use throat lozenges for sore throat',
         'Monitor symptoms and seek care if worsening'
       ];
+      healthTips = [
+        'Use a humidifier or breathe steam from hot shower',
+        'Gargle with warm salt water for sore throat',
+        'Drink warm liquids like herbal tea with honey',
+        'Elevate your head while sleeping to ease breathing',
+        'Avoid smoke and other respiratory irritants',
+        'Practice gentle throat exercises and voice rest'
+      ];
+      medications = [
+        'Acetaminophen 500mg every 6 hours for fever and aches',
+        'Dextromethorphan 15mg every 4 hours for dry cough',
+        'Throat lozenges with benzocaine for sore throat',
+        'Saline nasal spray for congestion relief',
+        'Vitamin C 500-1000mg daily for immune support',
+        'Expectorant (Guaifenesin) 200-400mg every 4 hours if needed'
+      ];
     } else if (hasStomachAche && !hasVomiting) {
       primaryDiagnosis = 'Mild Gastric Discomfort';
       confidence = 60;
@@ -132,6 +183,21 @@ const SymptomChecker: React.FC<SymptomCheckerProps> = ({ onDiagnosis }) => {
         'Eat small, frequent meals',
         'Consider over-the-counter antacids',
         'Monitor symptoms'
+      ];
+      healthTips = [
+        'Practice mindful eating and chew food slowly',
+        'Try chamomile or peppermint tea for stomach comfort',
+        'Apply gentle heat to the abdomen',
+        'Avoid lying down immediately after eating',
+        'Stay upright for at least 2 hours after meals',
+        'Practice stress-reduction techniques like meditation'
+      ];
+      medications = [
+        'Antacids (Tums, Rolaids) 1-2 tablets as needed',
+        'H2 blockers (Famotidine) 20mg twice daily',
+        'Simethicone 40mg after meals for gas relief',
+        'Bismuth subsalicylate (Pepto-Bismol) for upset stomach',
+        'Digestive enzymes with meals if recommended'
       ];
     } else {
       primaryDiagnosis = 'Non-specific symptoms requiring further evaluation';
@@ -142,12 +208,28 @@ const SymptomChecker: React.FC<SymptomCheckerProps> = ({ onDiagnosis }) => {
         'Get adequate rest',
         'Consult healthcare provider for proper evaluation'
       ];
+      healthTips = [
+        'Maintain a healthy sleep schedule of 7-9 hours',
+        'Stay hydrated with 8-10 glasses of water daily',
+        'Eat a balanced diet rich in fruits and vegetables',
+        'Practice regular gentle exercise as tolerated',
+        'Manage stress through relaxation techniques',
+        'Keep a detailed symptom log for healthcare provider'
+      ];
+      medications = [
+        'Multivitamin supplement for nutritional support',
+        'Over-the-counter pain relievers as needed for comfort',
+        'Electrolyte supplements if dehydrated',
+        'Consult pharmacist for symptom-specific recommendations'
+      ];
     }
 
     return {
       primary: primaryDiagnosis,
       confidence,
       recommendations,
+      healthTips,
+      medications,
       severity: symptoms.some(s => s.severity === 'severe') ? 'High' : 
                 symptoms.some(s => s.severity === 'moderate') ? 'Medium' : 'Low'
     };
